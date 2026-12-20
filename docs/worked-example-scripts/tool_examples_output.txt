@@ -1,0 +1,112 @@
+TABLES ['account_notes', 'orders', 'regional_summary', 'regional_summary_long', 'returns_reason_codes', 'returns_return_log']
+
+==================== search_rows internals: 'Any delivery problems in the West region?' where region=West
+allowed chunks: 14 of 65
+allowed ids: ['orders#r8', 'orders#r11', 'orders#r16', 'orders#r17', 'orders#r18', 'orders#r20', 'orders#r21', 'orders#r25', 'orders#r26', 'orders#r30', 'orders#r31', 'orders#r34', 'orders#r37', 'orders#r41']
+dense top5: [('orders#r21', 0.151), ('orders#r8', 0.148), ('orders#r18', 0.147), ('orders#r20', 0.146), ('orders#r26', 0.143)]
+query tokens: [['any', 'delivery', 'problems', 'west', 'region']]
+sparse top5: [('orders#r8', 0.722), ('orders#r26', 0.722), ('orders#r30', 0.722), ('orders#r31', 0.722), ('orders#r34', 0.722)]
+fused orders#r8 0.0325 dense_rank 2 sparse_rank 1
+fused orders#r26 0.0315 dense_rank 5 sparse_rank 2
+fused orders#r21 0.0313 dense_rank 1 sparse_rank 7
+fused orders#r11 0.0301 dense_rank 7 sparse_rank 6
+fused orders#r34 0.0299 dense_rank 9 sparse_rank 5
+HIT orders#r8 0.0325 | []
+HIT orders#r26 0.0315 | []
+HIT orders#r21 0.0313 | []
+TOOL RESULT JSON (first item): {"id": "orders#r8", "text": "Workbook: northwind_fy2026_sales.xlsx | Sheet: Orders | Table: orders | Row 8\nCustomer > Name: Cascade Climbing\nCustomer > Region: West\nOrder > Order ID: SO-1003\nOrder > Order Date: 2026-09-21\nOrder > Product: Trail Tent 2P\nOrder > Qty: 60\nOrder > Unit Price (USD): 289\nOrder > Revenue (USD): 17340"}
+
+==================== search_rows: bent tent poles (no filter)
+orders#r20 0.0328 record
+orders#card 0.0323 table_card
+orders#r23 0.0299 record
+
+==================== run_sql
+guarded: SELECT name, SUM(revenue_usd) AS revenue, ARRAY_AGG(_source_row) AS rows FROM orders GROUP BY name ORDER BY revenue DESC LIMIT 3
+             name  revenue                        rows
+ Cascade Climbing  51842.5 [8, 18, 20, 30, 31, 34, 37]
+    Summit Supply  38695.0     [7, 12, 27, 32, 33, 40]
+Harbor Trail Shop  28153.5     [6, 19, 22, 23, 28, 43]
+guarded2: SELECT product, SUM(qty) AS units FROM orders WHERE region = 'West' GROUP BY product ORDER BY units DESC LIMIT 200
+          product  units
+    Trail Tent 2P  172.0
+   Trekking Poles  121.0
+   Headlamp 400lm  103.0
+       Camp Stove  102.0
+Rain Shell Jacket   42.0
+agent payload: {"sql": "SELECT name, SUM(revenue_usd) AS revenue, ARRAY_AGG(_source_row) AS rows FROM orders GROUP BY name ORDER BY revenue DESC LIMIT 3", "rows": [{"name": "Cascade Climbing", "revenue": 51842.5, "rows": "[ 8 18 20 30 31 34 37]"}, {"name": "Summit Supply", "revenue": 38695.0, "rows": "[ 7 12 27 32
+blocked: WITH x AS (SELECT * FROM orders) DELETE FROM orders -> only SELECT allowed, got Delete
+blocked: SELECT * FROM read_xlsx('data/northwind_fy2026_sales.xlsx') -> table not allowed: READ_XLSX('data/northwind_fy2026_sales.xlsx')
+blocked: SELECT * FROM orders UNION SELECT * FROM information_schema.tables -> table not allowed: information_schema.tables
+blocked: COPY orders TO 'out.csv' -> only SELECT allowed, got Copy
+blocked: SELECT glob('*') -> file-reading functions are not allowed
+duckdb refused: SELECT * FROM read_csv('/etc/passwd') -> PermissionException Permission Error: Cannot access file "/etc/passwd" - file system operations are disabled by configuration
+
+LINE 1: SELEC
+duckdb refused: SET enable_external_access = true -> InvalidInputException Invalid Input Error: Cannot change configuration option "enable_external_access" - the configuration has been locked
+bad column -> BinderException Binder Error: Referenced column "revenue" not found in FROM clause!
+
+==================== get_schema (sketch)
+account_notes: 6 rows, records, from Account Notes!A1:C7
+orders: 40 rows, records, from Orders!A4:I45
+regional_summary: 4 rows, pivot, from Regional Summary!A3:F8
+regional_summary_long: 16 rows, long copy of pivot, from Regional Summary!A3:F8
+returns_reason_codes: 4 rows, records, from Returns!A12:B16
+returns_return_log: 6 rows, records, from Returns!A2:E8
+---
+TABLE returns_reason_codes  -- from Returns!A12:B16
+  code VARCHAR  -- 'Code', e.g. DMG, WRG, DEF
+  meaning VARCHAR  -- 'Meaning', e.g. Damaged in transit, Wrong item shipped, Manufacturing defect
+  _source_row BIGINT
+
+Table returns_reason_codes (records, 4 rows) at Returns!A12:B16.
+Caption: Reason codes
+Context: Refunds over $500 need finance approval.
+- code [text] 'Code': e.g. DMG, WRG, DEF
+- meaning [text] 'Meaning': e.g. Damaged in transit, Wrong item shipped, Manufacturing defect
+--- schema_text table headers: ['TABLE account_notes  -- from Account Notes!A1:C7', 'TABLE orders  -- from Orders!A4:I45', 'TABLE regional_summary  -- from Regional Summary!A3:F8', 'TABLE regional_summary_long  -- from Regional Summary!A3:F8', 'TABLE returns_reason_codes  -- from Returns!A12:B16', 'TABLE returns_return_log  -- from Returns!A2:E8']
+schema_text chars: 2447
+
+==================== lookup_values: value_hints (demo)
+["orders.region = 'West'", "regional_summary.region = 'West'", "orders.product = 'Headlamp 400lm'"]
+candidate values: 97 columns: [('account_notes', 'account_manager'), ('account_notes', 'customer'), ('orders', 'name'), ('orders', 'order_id'), ('orders', 'product'), ('orders', 'region'), ('regional_summary', 'region'), ('returns_reason_codes', 'code'), ('returns_reason_codes', 'meaning'), ('returns_return_log', 'order_id'), ('returns_return_log', 'reason_code'), ('returns_return_log', 'return_id')]
+spans: 30
+1.0 ('orders', 'region', 'West') best span: 'west'
+1.0 ('regional_summary', 'region', 'West') best span: 'west'
+0.588 ('orders', 'product', 'Headlamp 400lm') best span: 'headlamps'
+0.447 ('orders', 'name', 'Gulf Coast Outfitters') best span: 'coast'
+0.447 ('account_notes', 'customer', 'Gulf Coast Outfitters') best span: 'coast'
+0.289 ('orders', 'region', 'East') best span: 'coast'
+0.289 ('regional_summary', 'region', 'East') best span: 'coast'
+0.243 ('returns_reason_codes', 'meaning', 'Damaged in transit') best span: 'in'
+--- second question hints: ["orders.product = 'Down Sleeping Bag'", "orders.name = 'Cascade Climbing'", "account_notes.customer = 'Cascade Climbing'"]
+
+==================== lookup_values (sketch)
+sleeping bag -> [{'table': 'orders', 'column': 'product', 'value': 'Down Sleeping Bag', 'match': 'substring', 'score': 1.0}]
+cascade -> [{'table': 'orders', 'column': 'name', 'value': 'Cascade Climbing', 'match': 'substring', 'score': 1.0}, {'table': 'account_notes', 'column': 'customer', 'value': 'Cascade Climbing', 'match': 'substring', 'score': 1.0}]
+west coast -> [{'table': 'regional_summary', 'column': 'region', 'value': 'West', 'match': 'similar', 'score': 0.619}, {'table': 'orders', 'column': 'region', 'value': 'West', 'match': 'similar', 'score': 0.619}]
+damage -> [{'table': 'returns_reason_codes', 'column': 'meaning', 'value': 'Damaged in transit', 'match': 'substring', 'score': 1.0}]
+Harbour Trail -> [{'table': 'account_notes', 'column': 'customer', 'value': 'Harbor Trail Shop', 'match': 'similar', 'score': 0.585}, {'table': 'orders', 'column': 'name', 'value': 'Harbor Trail Shop', 'match': 'similar', 'score': 0.585}]
+
+==================== read_range (sketch)
+{'cell': 'Orders!F20', 'formula': None, 'value': 41, 'stale': False}
+{'cell': 'Orders!G20', 'formula': None, 'value': 289, 'stale': False}
+{'cell': 'Orders!H20', 'formula': '=F20*G20', 'value': 11849.0, 'stale': False}
+{'cell': 'Orders!I20', 'formula': None, 'value': 'Tent poles arrived bent; replacement sent at no charge.', 'stale': False}
+-- original file, totals row
+{'cell': 'Regional Summary!A9', 'formula': None, 'value': 'Total', 'stale': False}
+{'cell': 'Regional Summary!B9', 'formula': '=SUM(B5:B8)', 'value': None, 'stale': True}
+{'cell': 'Regional Summary!C9', 'formula': '=SUM(C5:C8)', 'value': None, 'stale': True}
+{'cell': 'Regional Summary!D9', 'formula': '=SUM(D5:D8)', 'value': None, 'stale': True}
+{'cell': 'Regional Summary!E9', 'formula': '=SUM(E5:E8)', 'value': None, 'stale': True}
+{'cell': 'Regional Summary!F9', 'formula': '=SUM(F5:F8)', 'value': None, 'stale': True}
+-- recalculated copy, totals row
+{'cell': 'Regional Summary!A9', 'formula': None, 'value': 'Total', 'stale': False}
+{'cell': 'Regional Summary!B9', 'formula': '=SUM(B5:B8)', 'value': 45159, 'stale': False}
+{'cell': 'Regional Summary!C9', 'formula': '=SUM(C5:C8)', 'value': 71424, 'stale': False}
+{'cell': 'Regional Summary!D9', 'formula': '=SUM(D5:D8)', 'value': 64759, 'stale': False}
+{'cell': 'Regional Summary!E9', 'formula': '=SUM(E5:E8)', 'value': 9250.5, 'stale': False}
+{'cell': 'Regional Summary!F9', 'formula': '=SUM(F5:F8)', 'value': 190592.5, 'stale': False}
+refused: 'Price List'!A1:B3 -> PermissionError sheet 'Price List' is hidden; set RAG_INCLUDES_HIDDEN_SHEETS to allow
+refused: Orders!A1:Z500 -> ValueError range too large (max 200 cells)
+refused: Nope!A1 -> ValueError no sheet 'Nope'

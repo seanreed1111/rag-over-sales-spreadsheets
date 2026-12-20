@@ -1,0 +1,61 @@
+parse: 5 tables; 4 notes; hidden ['Price List'] ; rows per table {'Orders!A4:I45': 40, 'Regional Summary!A3:F8': 4, 'Returns!A2:E8': 6, 'Returns!A12:B16': 4, 'Account Notes!A1:C7': 6} ; totals {'Orders!A4:I45': [47], 'Regional Summary!A3:F8': [9]}
+stale in recalc copy: []
+chunks: {'record': 56, 'table_card': 5, 'note': 4} cards: [('orders', 'records'), ('regional_summary', 'pivot'), ('returns_return_log', 'records'), ('returns_reason_codes', 'records'), ('account_notes', 'records')]
+flagged: ['orders#r28']
+engine tables: ['account_notes', 'orders', 'regional_summary', 'regional_summary_long', 'returns_reason_codes', 'returns_return_log'] vec shape (65, 2048) min_fused 0.025
+
+========== Which order had bent tent poles?
+route: path='retrieve' reason='lookup / descriptive wording'
+retrieval hits: [('orders#r20', 0.0328), ('orders#card', 0.0323), ('orders#r23', 0.0299), ('orders#r8', 0.0297), ('orders#r32', 0.0295)] top>=thr: True
+hints: ["orders.product = 'Trekking Poles'", "orders.product = 'Trail Tent 2P'"]
+llm sql: SELECT 1 WHERE false
+guarded: SELECT 1 WHERE FALSE LIMIT 200
+rows: [] empty: True
+ANSWER: {'answer': '(fake answer from 2400 chars; first source orders#r20)', 'path': 'retrieve', 'fell_back': False, 'sql': None, 'citations': [{'ref': 'orders#r20', 'sheet': 'Orders', 'row': 20}, {'ref': 'orders#card', 'sheet': 'Orders', 'row': None}, {'ref': 'orders#r23', 'sheet': 'Orders', 'row': 23}, {'ref': 'orders#r8', 'sheet': 'Orders', 'row': 8}, {'ref': 'orders#r32', 'sheet': 'Orders', 'row': 32}]}
+context first 400:
+<chunk id="orders#r20">
+Workbook: northwind_fy2026_sales.xlsx | Sheet: Orders | Table: orders | Row 20
+Customer > Name: Cascade Climbing
+Customer > Region: West
+Order > Order ID: SO-1015
+Order > Order Date: 2026-04-20
+Order > Product: Trail Tent 2P
+Order > Qty: 41
+Order > Unit Price (USD): 289
+Order > Revenue (USD): 11849
+Notes: Tent poles arrived bent; replacement sent at no charge.
+</chunk>
+
+<ch
+
+========== What was West revenue in Q3?
+route: path='sql' reason='a measure over a period'
+retrieval hits: [('orders#r8', 0.0306), ('orders#r21', 0.0305), ('account_notes#card', 0.03), ('orders#card', 0.0289), ('orders#note2', 0.0289)] top>=thr: True
+hints: ["orders.region = 'West'", "regional_summary.region = 'West'"]
+llm sql: SELECT value FROM regional_summary_long WHERE region = 'West' AND period = 'Q3'
+guarded: SELECT value FROM regional_summary_long WHERE region = 'West' AND period = 'Q3' LIMIT 200
+rows: [{'value': 25182.5}] empty: False
+ANSWER: {'answer': '(fake answer from 118 chars; first source SQL)', 'path': 'sql', 'fell_back': False, 'sql': "SELECT value FROM regional_summary_long WHERE region = 'West' AND period = 'Q3' LIMIT 200", 'citations': [{'ref': "sql:SELECT value FROM regional_summary_long WHERE region = 'West' AND period = 'Q3' LIMIT 200", 'sheet': None, 'row': None}]}
+
+========== How many orders did we drop on the floor?
+route: path='sql' reason='aggregate wording'
+retrieval hits: [('orders#r21', 0.0305), ('orders#r35', 0.0297), ('orders#r30', 0.0294), ('orders#r8', 0.029), ('orders#r34', 0.0274)] top>=thr: True
+hints: []
+llm sql: DROP TABLE orders
+sql path error: UnsafeSQL only SELECT allowed, got Drop
+ANSWER: {'answer': '(fake answer from 1660 chars; first source orders#r21)', 'path': 'retrieve', 'fell_back': True, 'sql': None, 'citations': [{'ref': 'orders#r21', 'sheet': 'Orders', 'row': 21}, {'ref': 'orders#r35', 'sheet': 'Orders', 'row': 35}, {'ref': 'orders#r30', 'sheet': 'Orders', 'row': 30}, {'ref': 'orders#r8', 'sheet': 'Orders', 'row': 8}, {'ref': 'orders#r34', 'sheet': 'Orders', 'row': 34}]}
+context first 400:
+<chunk id="orders#r21">
+Workbook: northwind_fy2026_sales.xlsx | Sheet: Orders | Table: orders | Row 21
+Customer > Name: Redwood Rentals
+Customer > Region: West
+Order > Order ID: SO-1016
+Order > Order Date: 2026-08-11
+Order > Product: Headlamp 400lm
+Order > Qty: 36
+Order > Unit Price (USD): 39
+Order > Revenue (USD): 1404
+</chunk>
+
+<chunk id="orders#r35">
+Workbook: northwind_fy2026_sales.xlsx | Shee
