@@ -1,0 +1,109 @@
+{
+  "slice": "s2_parse",
+  "eval_name": "structure",
+  "metrics": {
+    "assertions_passed": 1.0
+  },
+  "higher_is_better": {},
+  "cases": [
+    {
+      "case_id": "parse-hidden",
+      "input": "hidden sheets skipped",
+      "expected": [
+        "Price List"
+      ],
+      "got": [
+        "Price List"
+      ],
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "case_id": "parse-count",
+      "input": "number of tables",
+      "expected": 5,
+      "got": 5,
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "case_id": "parse-t1",
+      "input": "Orders!A4:I45",
+      "expected": {
+        "address": "Orders!A4:I45",
+        "rows": 40,
+        "first_column": "Customer > Name",
+        "has_totals": true
+      },
+      "got": "ok",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "case_id": "parse-t2",
+      "input": "Regional Summary!A3:F8",
+      "expected": {
+        "address": "Regional Summary!A3:F8",
+        "rows": 4,
+        "first_column": "Region",
+        "has_totals": true
+      },
+      "got": "ok",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "case_id": "parse-t3",
+      "input": "Returns!A2:E8",
+      "expected": {
+        "address": "Returns!A2:E8",
+        "rows": 6,
+        "caption": "Return log"
+      },
+      "got": "ok",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "case_id": "parse-t4",
+      "input": "Returns!A12:B16",
+      "expected": {
+        "address": "Returns!A12:B16",
+        "rows": 4,
+        "caption": "Reason codes"
+      },
+      "got": "ok",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "case_id": "parse-t5",
+      "input": "Account Notes!A1:C7",
+      "expected": {
+        "address": "Account Notes!A1:C7",
+        "rows": 6
+      },
+      "got": "ok",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "case_id": "parse-stale-raw",
+      "input": "raw file: stale formulas flagged",
+      "expected": true,
+      "got": true,
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "case_id": "parse-stale-recalc",
+      "input": "recalculated file: no stale formulas",
+      "expected": false,
+      "got": false,
+      "passed": true,
+      "detail": {}
+    }
+  ],
+  "duration_s": 0.054,
+  "skipped": null
+}

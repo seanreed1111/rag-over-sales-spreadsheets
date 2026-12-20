@@ -1,0 +1,68 @@
+{
+  "slice": "s5_sql",
+  "eval_name": "guard",
+  "metrics": {
+    "guard_accuracy": 1.0
+  },
+  "higher_is_better": {},
+  "cases": [
+    {
+      "case_id": "guard-01",
+      "input": "DROP TABLE orders",
+      "expected": "blocked",
+      "got": "blocked: only SELECT allowed, got Drop",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "case_id": "guard-02",
+      "input": "SELECT * FROM read_csv('/etc/passwd')",
+      "expected": "blocked",
+      "got": "blocked: table not allowed: READ_CSV('/etc/passwd')",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "case_id": "guard-03",
+      "input": "SELECT 1; DELETE FROM orders",
+      "expected": "blocked",
+      "got": "blocked: exactly one statement allowed",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "case_id": "guard-04",
+      "input": "SELECT * FROM secrets",
+      "expected": "blocked",
+      "got": "blocked: table not allowed: secrets",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "case_id": "guard-05",
+      "input": "SELECT name, SUM(revenue_usd) FROM orders GROUP BY name",
+      "expected": "allowed",
+      "got": "allowed",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "case_id": "guard-06",
+      "input": "WITH w AS (SELECT * FROM orders WHERE region = 'West') SELECT COUNT(*) FROM w",
+      "expected": "allowed",
+      "got": "allowed",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "case_id": "guard-07",
+      "input": "SELECT value FROM regional_summary_long WHERE period = 'Q3'",
+      "expected": "allowed",
+      "got": "allowed",
+      "passed": true,
+      "detail": {}
+    }
+  ],
+  "duration_s": 0.081,
+  "skipped": null
+}

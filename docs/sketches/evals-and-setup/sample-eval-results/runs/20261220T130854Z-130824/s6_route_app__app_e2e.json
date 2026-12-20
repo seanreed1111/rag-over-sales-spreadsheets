@@ -1,0 +1,103 @@
+{
+  "slice": "s6_route_app",
+  "eval_name": "app_e2e",
+  "metrics": {
+    "e2e_pass_rate": 1.0
+  },
+  "higher_is_better": {},
+  "cases": [
+    {
+      "case_id": "e2e-01",
+      "input": "Which order had bent tent poles?",
+      "expected": {
+        "id": "e2e-01",
+        "question": "Which order had bent tent poles?",
+        "path": "retrieve",
+        "fell_back": false,
+        "first_citation": "orders#r20"
+      },
+      "got": {
+        "path": "retrieve",
+        "fell_back": false,
+        "citations": [
+          "orders#r20",
+          "orders#card",
+          "orders#r23"
+        ]
+      },
+      "passed": true,
+      "detail": {
+        "problems": []
+      }
+    },
+    {
+      "case_id": "e2e-02",
+      "input": "What was West revenue in Q3?",
+      "expected": {
+        "id": "e2e-02",
+        "question": "What was West revenue in Q3?",
+        "path": "sql",
+        "fell_back": false,
+        "first_citation_prefix": "sql:"
+      },
+      "got": {
+        "path": "sql",
+        "fell_back": false,
+        "citations": [
+          "sql:SELECT value FROM regional_summary_long WHERE region = 'West' AND period = 'Q3' LIMIT 200"
+        ]
+      },
+      "passed": true,
+      "detail": {
+        "problems": []
+      }
+    },
+    {
+      "case_id": "e2e-03",
+      "input": "Which are the top three customers by revenue?",
+      "expected": {
+        "id": "e2e-03",
+        "question": "Which are the top three customers by revenue?",
+        "path": "sql",
+        "fell_back": false,
+        "first_citation_prefix": "sql:"
+      },
+      "got": {
+        "path": "sql",
+        "fell_back": false,
+        "citations": [
+          "sql:SELECT name, SUM(revenue_usd) AS revenue FROM orders GROUP BY name ORDER BY revenue DESC LIMIT 3"
+        ]
+      },
+      "passed": true,
+      "detail": {
+        "problems": []
+      }
+    },
+    {
+      "case_id": "e2e-04",
+      "input": "How many orders did we drop on the floor?",
+      "expected": {
+        "id": "e2e-04",
+        "question": "How many orders did we drop on the floor?",
+        "path": "retrieve",
+        "fell_back": true
+      },
+      "got": {
+        "path": "retrieve",
+        "fell_back": true,
+        "citations": [
+          "orders#r21",
+          "orders#r35",
+          "orders#r30"
+        ]
+      },
+      "passed": true,
+      "detail": {
+        "problems": []
+      }
+    }
+  ],
+  "duration_s": 0.252,
+  "skipped": null
+}

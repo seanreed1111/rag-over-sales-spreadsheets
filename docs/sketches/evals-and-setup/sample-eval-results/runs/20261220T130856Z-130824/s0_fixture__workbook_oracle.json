@@ -1,0 +1,49 @@
+{
+  "slice": "s0_fixture",
+  "eval_name": "workbook_oracle",
+  "metrics": {
+    "checks_passed": 1.0
+  },
+  "higher_is_better": {},
+  "cases": [
+    {
+      "case_id": "fix-01",
+      "input": "orders has 40 data rows",
+      "expected": true,
+      "got": 40,
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "case_id": "fix-02",
+      "input": "every order has revenue = qty x price",
+      "expected": true,
+      "got": null,
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "case_id": "fix-03",
+      "input": "FY total is 190,592.5",
+      "expected": true,
+      "got": 190592.5,
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "case_id": "fix-04",
+      "input": "Regional Summary totals match Orders by region",
+      "expected": true,
+      "got": {
+        "North": 57962,
+        "South": 16132,
+        "East": 39957.5,
+        "West": 76541
+      },
+      "passed": true,
+      "detail": {}
+    }
+  ],
+  "duration_s": 0.028,
+  "skipped": null
+}
