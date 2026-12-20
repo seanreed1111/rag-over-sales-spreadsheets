@@ -1,0 +1,7 @@
+{
+  "database": "dolt",
+  "backend": "dolt",
+  "dolt_mode": "embedded",
+  "dolt_database": "rag_over_sales_spreadsheets",
+  "project_id": "8315542b-7bc2-45a9-beaf-0be887870f36"
+}
