@@ -27,13 +27,13 @@ print("chunks:", {k: sum(c.kind == k for c in ch) for k in ("record", "table_car
 print("flagged:", [c.id for c in flag_suspicious(ch)])
 
 eng = build_engine(P, FakeLLM(), Settings())
-print("engine tables:", sorted(eng._tables), "vec shape", eng.index.vecs.shape, "min_fused", eng.min_fused_score)
+print("engine tables:", sorted(eng._tables), "vec shape", eng.index.vecs.shape, "max_term_share", eng.max_term_share)
 
 async def trace(q):
     print("\n" + "=" * 10, q)
     r = route_heuristic(q); print("route:", r)
     hits = eng.index.search(q, k=eng.top_k)
-    print("retrieval hits:", [(c.id, round(s, 4)) for c, s in hits], "top>=thr:", hits[0][1] >= eng.min_fused_score)
+    print("retrieval hits:", [(c.id, round(s, 4)) for c, s in hits], "found:", eng.index.has_lexical_support(q, [c for c, _ in hits], eng.max_term_share))
     hints = value_hints(q, eng.con, eng.cards, eng.index.embedder); print("hints:", hints)
     raw = await eng.llm.sql(q, schema_text(eng.con, eng.cards), hints); print("llm sql:", raw)
     try:

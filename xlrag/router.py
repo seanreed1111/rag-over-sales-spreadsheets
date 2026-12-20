@@ -62,7 +62,7 @@ class Engine:
     cards: list[TableCard]
     llm: LLM
     top_k: int = 5
-    min_fused_score: float = 0.025   # below this, retrieval "found nothing" (tune on your eval set)
+    max_term_share: float = 0.5   # a hit must share a query word found in at most this share of chunks
     value_synonyms: dict[str, dict[str, str]] = field(default_factory=dict)  # column -> {phrase: cell value}
     _tables: set[str] = field(default_factory=set)
 
@@ -84,8 +84,8 @@ class Engine:
 
     async def _via_retrieval(self, q: str) -> Answer | None:
         hits = self.index.search(q, k=self.top_k)
-        if not hits or hits[0][1] < self.min_fused_score:
-            return None
+        if not hits or not self.index.has_lexical_support(q, [c for c, _ in hits], self.max_term_share):
+            return None   # "found nothing": let the engine try the other path
         context = "\n\n".join(f"<chunk id=\"{c.id}\">\n{c.text}\n</chunk>" for c, _ in hits)
         cites = [Citation(ref=c.id, sheet=c.sheet, row=c.row) for c, _ in hits]
         return Answer(answer=await self.llm.answer(q, context), path="retrieve", citations=cites)
