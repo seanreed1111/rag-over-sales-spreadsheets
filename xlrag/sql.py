@@ -11,7 +11,9 @@
 
 from __future__ import annotations
 
+import re
 import threading
+from collections.abc import Mapping
 
 import duckdb
 import pandas as pd
@@ -103,10 +105,32 @@ def run_sql(con: duckdb.DuckDBPyConnection, sql: str, timeout_s: float = 5.0) ->
         timer.cancel()
 
 
+def _is_partial_word_match(value: str, question: str) -> bool:
+    """True when the value only appears inside a longer word ('North' in 'Northwest').
+    A plural ('Headlamp' in 'headlamps') still counts as the whole word."""
+    if value.lower() not in question.lower():
+        return False
+    return re.search(rf"\b{re.escape(value)}(?:e?s)?\b", question, re.IGNORECASE) is None
+
+
 def value_hints(question: str, con: duckdb.DuckDBPyConnection, cards: list[TableCard],
-                embedder: Embedder, min_score: float = 0.5) -> list[str]:
+                embedder: Embedder, min_score: float = 0.5,
+                synonyms: Mapping[str, Mapping[str, str]] | None = None) -> list[str]:
     """Snowflake-style literal lookup: find real cell values that the question
-    probably means ('west coast' -> region = 'West') before writing SQL."""
+    probably means ('west coast' -> region = 'West') before writing SQL.
+
+    synonyms maps a column name to {phrase: cell value}, kept by the data owner, for names
+    the embedder can't know ({'region': {'pacific northwest': 'West'}}). A phrase found in
+    the question becomes an exact hint and is removed before the fuzzy match."""
+    exact: list[str] = []
+    for col_name, table in (synonyms or {}).items():
+        for phrase, value in table.items():
+            pattern = re.compile(rf"\b{re.escape(phrase)}\b", re.IGNORECASE)
+            if not pattern.search(question):
+                continue
+            question = pattern.sub(" ", question)
+            exact += [f"{card.name}.{col.name} = '{value}'" for card in cards for col in card.columns
+                      if col.name == col_name and col.dtype == "text"]
     candidates = []
     for card in cards:
         for col in card.columns:
@@ -116,14 +140,16 @@ def value_hints(question: str, con: duckdb.DuckDBPyConnection, cards: list[Table
                                               f'WHERE "{col.name}" IS NOT NULL LIMIT 500').fetchall()]
             if vals and max(len(str(v)) for v in vals) <= 40:   # skip free-text columns
                 candidates += [(card.name, col.name, str(v)) for v in vals]
-    if not candidates:
-        return []
-    # Compare each value with every 1-3 word span of the question, keep the best span.
+    candidates = [c for c in candidates if not _is_partial_word_match(c[2], question)]
     words = question.replace("?", " ").split()
+    if not candidates or not words:
+        return exact
+    # Compare each value with every 1-3 word span of the question, keep the best span.
     spans = [" ".join(words[i:i + n]) for n in (1, 2, 3) for i in range(len(words) - n + 1)]
     sim = embedder.embed([c[2] for c in candidates]) @ embedder.embed(spans).T
     best = sorted(zip(sim.max(axis=1), candidates), key=lambda x: -x[0])[:5]
-    return [f"{t}.{c} = '{v}'" for s, (t, c, v) in best if s >= min_score]
+    fuzzy = [f"{t}.{c} = '{v}'" for s, (t, c, v) in best if s >= min_score]
+    return exact + [h for h in fuzzy if h not in exact]
 
 
 SQL_SYSTEM = """You write one DuckDB SELECT statement that answers the user's question

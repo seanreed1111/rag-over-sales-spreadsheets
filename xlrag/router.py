@@ -63,13 +63,14 @@ class Engine:
     llm: LLM
     top_k: int = 5
     min_fused_score: float = 0.025   # below this, retrieval "found nothing" (tune on your eval set)
+    value_synonyms: dict[str, dict[str, str]] = field(default_factory=dict)  # column -> {phrase: cell value}
     _tables: set[str] = field(default_factory=set)
 
     def __post_init__(self) -> None:
         self._tables = {n for (n,) in self.con.execute("SELECT table_name FROM information_schema.tables").fetchall()}
 
     async def _via_sql(self, q: str) -> Answer | None:
-        hints = value_hints(q, self.con, self.cards, self.index.embedder)
+        hints = value_hints(q, self.con, self.cards, self.index.embedder, synonyms=self.value_synonyms)
         try:
             sql = guard_sql(await self.llm.sql(q, schema_text(self.con, self.cards), hints), self._tables)
             df = run_sql(self.con, sql)
