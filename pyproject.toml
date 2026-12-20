@@ -17,3 +17,20 @@ dependencies = [
     "sqlglot==30.40.0",
     "xlsxwriter==3.3.6",
 ]
+
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+    "ruff==0.16.9",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+extend-exclude = ["docs"]   # docs/worked-example-scripts are kept as the docs ran them
+line-length = 120          # the reference code is written to about 120 columns
+
+[tool.ruff.lint]
+ignore = ["SIM114"]         # separate if/elif branches in search.py read clearer than one long condition

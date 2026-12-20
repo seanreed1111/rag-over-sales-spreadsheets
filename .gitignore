@@ -37,8 +37,6 @@ mutants/
 # Python notebooks
 .ipynb_checkpoints/
 
-# JavaScript and Node
-
 # Local env files
 .env
 

@@ -8,7 +8,7 @@ SUSPICIOUS = re.compile(
     r"\b(ignore|disregard|forget) (all |any )?(previous|prior|above) (instructions|prompts?)\b"
     r"|\b(system prompt|you are now|act as|new instructions)\b"
     r"|<\s*/?\s*(system|instructions?|context)\s*>",
-    re.I,
+    re.IGNORECASE,
 )
 
 
