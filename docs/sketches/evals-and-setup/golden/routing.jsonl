@@ -1,0 +1,16 @@
+{"id": "route-01", "question": "Which order had bent tent poles?", "expected": "retrieve"}
+{"id": "route-02", "question": "Which customer wants to private-label trekking poles?", "expected": "retrieve"}
+{"id": "route-03", "question": "What did Gulf Coast say about hurricanes?", "expected": "retrieve"}
+{"id": "route-04", "question": "What does reason code DEF mean?", "expected": "retrieve"}
+{"id": "route-05", "question": "Who is the account manager for Harbor Trail Shop?", "expected": "retrieve"}
+{"id": "route-06", "question": "Do large refunds need approval?", "expected": "retrieve"}
+{"id": "route-07", "question": "What was West revenue in Q3?", "expected": "sql"}
+{"id": "route-08", "question": "Which three customers brought in the most revenue?", "expected": "sql"}
+{"id": "route-09", "question": "How many orders included camp stoves?", "expected": "sql"}
+{"id": "route-10", "question": "Total refunds issued in 2026?", "expected": "sql"}
+{"id": "route-11", "question": "Average order value for the North region?", "expected": "sql"}
+{"id": "route-12", "question": "Revenue by quarter for East", "expected": "sql"}
+{"id": "route-13", "question": "Which product sold the most units?", "expected": "sql"}
+{"id": "route-14", "question": "What did Cascade Climbing order in September?", "expected": "sql"}
+{"id": "route-15", "question": "List every order with a complaint in the notes", "expected": "retrieve"}
+{"id": "route-16", "question": "Which region had the lowest Q4 sales?", "expected": "sql"}

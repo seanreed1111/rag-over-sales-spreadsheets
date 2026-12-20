@@ -1,0 +1,12 @@
+{
+  "hidden_sheets": ["Price List"],
+  "tables": [
+    {"address": "Orders!A4:I45", "rows": 40, "first_column": "Customer > Name", "has_totals": true},
+    {"address": "Regional Summary!A3:F8", "rows": 4, "first_column": "Region", "has_totals": true},
+    {"address": "Returns!A2:E8", "rows": 6, "caption": "Return log"},
+    {"address": "Returns!A12:B16", "rows": 4, "caption": "Reason codes"},
+    {"address": "Account Notes!A1:C7", "rows": 6}
+  ],
+  "raw_file_has_stale_cells": true,
+  "recalc_file_has_stale_cells": false
+}

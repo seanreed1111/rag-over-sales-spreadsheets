@@ -1,0 +1,74 @@
+{
+  "slice": "s4_search",
+  "eval_name": "paraphrase_bm25_only",
+  "metrics": {
+    "hit@1": 0.17,
+    "hit@3": 0.5,
+    "MRR@10": 0.31
+  },
+  "higher_is_better": {},
+  "cases": [
+    {
+      "case_id": "para-01",
+      "input": "Which delivery was delayed by a dockworker walkout?",
+      "expected": "SO-1010",
+      "got": null,
+      "passed": false,
+      "detail": {
+        "rank": null
+      }
+    },
+    {
+      "case_id": "para-02",
+      "input": "Whose lights stop working after a while?",
+      "expected": "SO-1034",
+      "got": 3,
+      "passed": true,
+      "detail": {
+        "rank": 3
+      }
+    },
+    {
+      "case_id": "para-03",
+      "input": "Which client is worried about storms?",
+      "expected": "Hurricane",
+      "got": 9,
+      "passed": false,
+      "detail": {
+        "rank": 9
+      }
+    },
+    {
+      "case_id": "para-04",
+      "input": "Who wants more time to pay their invoices?",
+      "expected": "net-60",
+      "got": 10,
+      "passed": false,
+      "detail": {
+        "rank": 10
+      }
+    },
+    {
+      "case_id": "para-05",
+      "input": "Which account stopped buying over a price disagreement?",
+      "expected": "pricing dispute",
+      "got": 3,
+      "passed": true,
+      "detail": {
+        "rank": 3
+      }
+    },
+    {
+      "case_id": "para-06",
+      "input": "Which shop would rather get a call than an email?",
+      "expected": "phone over email",
+      "got": 1,
+      "passed": true,
+      "detail": {
+        "rank": 1
+      }
+    }
+  ],
+  "duration_s": 0.079,
+  "skipped": null
+}

@@ -1,0 +1,172 @@
+{
+  "slice": "s6_route_app",
+  "eval_name": "routing",
+  "metrics": {
+    "routing_accuracy": 0.88
+  },
+  "higher_is_better": {},
+  "cases": [
+    {
+      "case_id": "route-01",
+      "input": "Which order had bent tent poles?",
+      "expected": "retrieve",
+      "got": "retrieve",
+      "passed": true,
+      "detail": {
+        "reason": "lookup / descriptive wording"
+      }
+    },
+    {
+      "case_id": "route-02",
+      "input": "Which customer wants to private-label trekking poles?",
+      "expected": "retrieve",
+      "got": "retrieve",
+      "passed": true,
+      "detail": {
+        "reason": "lookup / descriptive wording"
+      }
+    },
+    {
+      "case_id": "route-03",
+      "input": "What did Gulf Coast say about hurricanes?",
+      "expected": "retrieve",
+      "got": "retrieve",
+      "passed": true,
+      "detail": {
+        "reason": "lookup / descriptive wording"
+      }
+    },
+    {
+      "case_id": "route-04",
+      "input": "What does reason code DEF mean?",
+      "expected": "retrieve",
+      "got": "sql",
+      "passed": false,
+      "detail": {
+        "reason": "aggregate wording"
+      }
+    },
+    {
+      "case_id": "route-05",
+      "input": "Who is the account manager for Harbor Trail Shop?",
+      "expected": "retrieve",
+      "got": "retrieve",
+      "passed": true,
+      "detail": {
+        "reason": "lookup / descriptive wording"
+      }
+    },
+    {
+      "case_id": "route-06",
+      "input": "Do large refunds need approval?",
+      "expected": "retrieve",
+      "got": "retrieve",
+      "passed": true,
+      "detail": {
+        "reason": "lookup / descriptive wording"
+      }
+    },
+    {
+      "case_id": "route-07",
+      "input": "What was West revenue in Q3?",
+      "expected": "sql",
+      "got": "sql",
+      "passed": true,
+      "detail": {
+        "reason": "a measure over a period"
+      }
+    },
+    {
+      "case_id": "route-08",
+      "input": "Which three customers brought in the most revenue?",
+      "expected": "sql",
+      "got": "sql",
+      "passed": true,
+      "detail": {
+        "reason": "aggregate wording"
+      }
+    },
+    {
+      "case_id": "route-09",
+      "input": "How many orders included camp stoves?",
+      "expected": "sql",
+      "got": "sql",
+      "passed": true,
+      "detail": {
+        "reason": "aggregate wording"
+      }
+    },
+    {
+      "case_id": "route-10",
+      "input": "Total refunds issued in 2026?",
+      "expected": "sql",
+      "got": "sql",
+      "passed": true,
+      "detail": {
+        "reason": "aggregate wording"
+      }
+    },
+    {
+      "case_id": "route-11",
+      "input": "Average order value for the North region?",
+      "expected": "sql",
+      "got": "sql",
+      "passed": true,
+      "detail": {
+        "reason": "aggregate wording"
+      }
+    },
+    {
+      "case_id": "route-12",
+      "input": "Revenue by quarter for East",
+      "expected": "sql",
+      "got": "sql",
+      "passed": true,
+      "detail": {
+        "reason": "aggregate wording"
+      }
+    },
+    {
+      "case_id": "route-13",
+      "input": "Which product sold the most units?",
+      "expected": "sql",
+      "got": "sql",
+      "passed": true,
+      "detail": {
+        "reason": "aggregate wording"
+      }
+    },
+    {
+      "case_id": "route-14",
+      "input": "What did Cascade Climbing order in September?",
+      "expected": "sql",
+      "got": "retrieve",
+      "passed": false,
+      "detail": {
+        "reason": "lookup / descriptive wording"
+      }
+    },
+    {
+      "case_id": "route-15",
+      "input": "List every order with a complaint in the notes",
+      "expected": "retrieve",
+      "got": "retrieve",
+      "passed": true,
+      "detail": {
+        "reason": "lookup / descriptive wording"
+      }
+    },
+    {
+      "case_id": "route-16",
+      "input": "Which region had the lowest Q4 sales?",
+      "expected": "sql",
+      "got": "sql",
+      "passed": true,
+      "detail": {
+        "reason": "aggregate wording"
+      }
+    }
+  ],
+  "duration_s": 0.001,
+  "skipped": null
+}

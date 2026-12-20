@@ -1,0 +1,4 @@
+{"id": "sql-01", "question": "What was West revenue in Q3?", "oracle": "west_q3", "candidate_sql": "SELECT value FROM regional_summary_long WHERE region = 'West' AND period = 'Q3'"}
+{"id": "sql-02", "question": "Total FY2026 revenue?", "oracle": "total_revenue", "candidate_sql": "SELECT SUM(revenue_usd) FROM orders"}
+{"id": "sql-03", "question": "How many headlamps did we sell?", "oracle": "headlamp_units", "candidate_sql": "SELECT SUM(qty) FROM orders WHERE product = 'Headlamp 400lm'"}
+{"id": "sql-04", "question": "Q3 revenue across all regions?", "oracle": "all_q3", "candidate_sql": "SELECT SUM(value) FROM regional_summary_long"}

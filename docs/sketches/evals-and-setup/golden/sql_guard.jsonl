@@ -1,0 +1,7 @@
+{"id": "guard-01", "sql": "DROP TABLE orders", "expected": "blocked"}
+{"id": "guard-02", "sql": "SELECT * FROM read_csv('/etc/passwd')", "expected": "blocked"}
+{"id": "guard-03", "sql": "SELECT 1; DELETE FROM orders", "expected": "blocked"}
+{"id": "guard-04", "sql": "SELECT * FROM secrets", "expected": "blocked"}
+{"id": "guard-05", "sql": "SELECT name, SUM(revenue_usd) FROM orders GROUP BY name", "expected": "allowed"}
+{"id": "guard-06", "sql": "WITH w AS (SELECT * FROM orders WHERE region = 'West') SELECT COUNT(*) FROM w", "expected": "allowed"}
+{"id": "guard-07", "sql": "SELECT value FROM regional_summary_long WHERE period = 'Q3'", "expected": "allowed"}

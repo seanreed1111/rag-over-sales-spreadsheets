@@ -1,0 +1,52 @@
+{
+  "slice": "s5_sql",
+  "eval_name": "execution_accuracy",
+  "metrics": {
+    "execution_accuracy": 0.75
+  },
+  "higher_is_better": {},
+  "cases": [
+    {
+      "case_id": "sql-01",
+      "input": "What was West revenue in Q3?",
+      "expected": 25182.5,
+      "got": 25182.5,
+      "passed": true,
+      "detail": {
+        "sql": "SELECT value FROM regional_summary_long WHERE region = 'West' AND period = 'Q3'"
+      }
+    },
+    {
+      "case_id": "sql-02",
+      "input": "Total FY2026 revenue?",
+      "expected": 190592.5,
+      "got": 190592.5,
+      "passed": true,
+      "detail": {
+        "sql": "SELECT SUM(revenue_usd) FROM orders"
+      }
+    },
+    {
+      "case_id": "sql-03",
+      "input": "How many headlamps did we sell?",
+      "expected": 193.0,
+      "got": 193.0,
+      "passed": true,
+      "detail": {
+        "sql": "SELECT SUM(qty) FROM orders WHERE product = 'Headlamp 400lm'"
+      }
+    },
+    {
+      "case_id": "sql-04",
+      "input": "Q3 revenue across all regions?",
+      "expected": 64759.0,
+      "got": 190592.5,
+      "passed": false,
+      "detail": {
+        "sql": "SELECT SUM(value) FROM regional_summary_long"
+      }
+    }
+  ],
+  "duration_s": 0.157,
+  "skipped": null
+}

@@ -1,0 +1,33 @@
+{
+  "run_id": "20261220T130854Z-130824",
+  "started_at": "2026-12-20T13:08:54+00:00",
+  "code_hash": "130824ce8ba2932d",
+  "golden_hash": "2f73adb21d4d1f5b",
+  "workbook_sha256": {
+    "data/northwind_fy2026_sales.xlsx": "335ba556731425b9",
+    "data/recalc/northwind_fy2026_sales.xlsx": "e0c51d363e52fbfd"
+  },
+  "packages": {
+    "duckdb": "2.0.1",
+    "bm25s": "0.3.17",
+    "openpyxl": "3.1.5",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "sqlglot": "30.40.0",
+    "fastapi": "0.168.1",
+    "pydantic": "2.14.4",
+    "httpx2": "2.18.1"
+  },
+  "python": "3.13.18",
+  "settings": {
+    "embedder": "hash",
+    "answer_model": "claude-sonnet-5-5",
+    "top_k": 5,
+    "rrf_k": 60,
+    "sql_row_limit": 200,
+    "sql_timeout_s": 5.0,
+    "uses_reranker": false,
+    "includes_hidden_sheets": false,
+    "allows_code_execution": false
+  }
+}
