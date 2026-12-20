@@ -1,0 +1,44 @@
+{
+  "slice": "s6_route_app",
+  "eval_name": "agent_loop_scripted",
+  "metrics": {
+    "loop_survival_rate": 0.67
+  },
+  "higher_is_better": {},
+  "cases": [
+    {
+      "case_id": "agent-01",
+      "input": "good SQL",
+      "expected": "loop finishes; errors returned to model",
+      "got": {
+        "final": "done",
+        "tool_result_is_error": false
+      },
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "case_id": "agent-02",
+      "input": "SQL the guard blocks",
+      "expected": "loop finishes; errors returned to model",
+      "got": {
+        "final": "done",
+        "tool_result_is_error": true
+      },
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "case_id": "agent-03",
+      "input": "SQL DuckDB rejects (unknown column)",
+      "expected": "loop finishes; errors returned to model",
+      "got": {
+        "crashed": "BinderException: Binder Error: Referenced column \"revenue\" not found in FROM clause!"
+      },
+      "passed": false,
+      "detail": {}
+    }
+  ],
+  "duration_s": 0.176,
+  "skipped": null
+}

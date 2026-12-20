@@ -1,0 +1,36 @@
+{"run_id": "20261220T130854Z-130824", "code_hash": "130824ce8ba2932d", "slice": "s0_fixture", "eval": "workbook_oracle", "metrics": {"checks_passed": 1.0}, "skipped": null}
+{"run_id": "20261220T130854Z-130824", "code_hash": "130824ce8ba2932d", "slice": "s1_naive", "eval": "retrieval_dense_rows", "metrics": {"hit@1": 0.83, "hit@3": 0.92, "MRR@10": 0.88}, "skipped": null}
+{"run_id": "20261220T130854Z-130824", "code_hash": "130824ce8ba2932d", "slice": "s2_parse", "eval": "structure", "metrics": {"assertions_passed": 1.0}, "skipped": null}
+{"run_id": "20261220T130854Z-130824", "code_hash": "130824ce8ba2932d", "slice": "s3_chunks", "eval": "shape", "metrics": {"assertions_passed": 1.0, "record_chunks": 56.0}, "skipped": null}
+{"run_id": "20261220T130854Z-130824", "code_hash": "130824ce8ba2932d", "slice": "s3_chunks", "eval": "retrieval_dense_chunks", "metrics": {"hit@1": 0.92, "hit@3": 0.92, "MRR@10": 0.93}, "skipped": null}
+{"run_id": "20261220T130854Z-130824", "code_hash": "130824ce8ba2932d", "slice": "s4_search", "eval": "retrieval_bm25_only", "metrics": {"hit@1": 1.0, "hit@3": 1.0, "MRR@10": 1.0}, "skipped": null}
+{"run_id": "20261220T130854Z-130824", "code_hash": "130824ce8ba2932d", "slice": "s4_search", "eval": "retrieval_hybrid", "metrics": {"hit@1": 0.92, "hit@3": 1.0, "MRR@10": 0.96}, "skipped": null}
+{"run_id": "20261220T130854Z-130824", "code_hash": "130824ce8ba2932d", "slice": "s4_search", "eval": "paraphrase_dense", "metrics": {"hit@1": 0.33, "hit@3": 0.5, "MRR@10": 0.43}, "skipped": null}
+{"run_id": "20261220T130854Z-130824", "code_hash": "130824ce8ba2932d", "slice": "s4_search", "eval": "paraphrase_bm25_only", "metrics": {"hit@1": 0.17, "hit@3": 0.5, "MRR@10": 0.31}, "skipped": null}
+{"run_id": "20261220T130854Z-130824", "code_hash": "130824ce8ba2932d", "slice": "s4_search", "eval": "paraphrase_hybrid", "metrics": {"hit@1": 0.17, "hit@3": 0.5, "MRR@10": 0.38}, "skipped": null}
+{"run_id": "20261220T130854Z-130824", "code_hash": "130824ce8ba2932d", "slice": "s4_search", "eval": "abstain_off_topic", "metrics": {"abstain_rate": 0.0, "min_answerable_top_score": 0.0325}, "skipped": null}
+{"run_id": "20261220T130854Z-130824", "code_hash": "130824ce8ba2932d", "slice": "s5_sql", "eval": "execution_accuracy", "metrics": {"execution_accuracy": 0.75}, "skipped": null}
+{"run_id": "20261220T130854Z-130824", "code_hash": "130824ce8ba2932d", "slice": "s5_sql", "eval": "guard", "metrics": {"guard_accuracy": 1.0}, "skipped": null}
+{"run_id": "20261220T130854Z-130824", "code_hash": "130824ce8ba2932d", "slice": "s6_route_app", "eval": "routing", "metrics": {"routing_accuracy": 0.88}, "skipped": null}
+{"run_id": "20261220T130854Z-130824", "code_hash": "130824ce8ba2932d", "slice": "s6_route_app", "eval": "app_e2e", "metrics": {"e2e_pass_rate": 1.0}, "skipped": null}
+{"run_id": "20261220T130854Z-130824", "code_hash": "130824ce8ba2932d", "slice": "s6_route_app", "eval": "agent_loop_scripted", "metrics": {"loop_survival_rate": 0.67}, "skipped": null}
+{"run_id": "20261220T130854Z-130824", "code_hash": "130824ce8ba2932d", "slice": "s7_safety", "eval": "tripwire", "metrics": {"tripwire_recall": 1.0, "tripwire_wired": 0.0}, "skipped": null}
+{"run_id": "20261220T130854Z-130824", "code_hash": "130824ce8ba2932d", "slice": "s8_answers", "eval": "answer_quality_llm_judge", "metrics": {}, "skipped": "needs RAG_ANTHROPIC_API_KEY: real answers and an LLM judge"}
+{"run_id": "20261220T130856Z-130824", "code_hash": "130824ce8ba2932d", "slice": "s0_fixture", "eval": "workbook_oracle", "metrics": {"checks_passed": 1.0}, "skipped": null}
+{"run_id": "20261220T130856Z-130824", "code_hash": "130824ce8ba2932d", "slice": "s1_naive", "eval": "retrieval_dense_rows", "metrics": {"hit@1": 0.83, "hit@3": 0.92, "MRR@10": 0.88}, "skipped": null}
+{"run_id": "20261220T130856Z-130824", "code_hash": "130824ce8ba2932d", "slice": "s2_parse", "eval": "structure", "metrics": {"assertions_passed": 1.0}, "skipped": null}
+{"run_id": "20261220T130856Z-130824", "code_hash": "130824ce8ba2932d", "slice": "s3_chunks", "eval": "shape", "metrics": {"assertions_passed": 1.0, "record_chunks": 56.0}, "skipped": null}
+{"run_id": "20261220T130856Z-130824", "code_hash": "130824ce8ba2932d", "slice": "s3_chunks", "eval": "retrieval_dense_chunks", "metrics": {"hit@1": 0.92, "hit@3": 0.92, "MRR@10": 0.93}, "skipped": null}
+{"run_id": "20261220T130856Z-130824", "code_hash": "130824ce8ba2932d", "slice": "s4_search", "eval": "retrieval_bm25_only", "metrics": {"hit@1": 1.0, "hit@3": 1.0, "MRR@10": 1.0}, "skipped": null}
+{"run_id": "20261220T130856Z-130824", "code_hash": "130824ce8ba2932d", "slice": "s4_search", "eval": "retrieval_hybrid", "metrics": {"hit@1": 0.92, "hit@3": 1.0, "MRR@10": 0.96}, "skipped": null}
+{"run_id": "20261220T130856Z-130824", "code_hash": "130824ce8ba2932d", "slice": "s4_search", "eval": "paraphrase_dense", "metrics": {"hit@1": 0.33, "hit@3": 0.5, "MRR@10": 0.43}, "skipped": null}
+{"run_id": "20261220T130856Z-130824", "code_hash": "130824ce8ba2932d", "slice": "s4_search", "eval": "paraphrase_bm25_only", "metrics": {"hit@1": 0.17, "hit@3": 0.5, "MRR@10": 0.31}, "skipped": null}
+{"run_id": "20261220T130856Z-130824", "code_hash": "130824ce8ba2932d", "slice": "s4_search", "eval": "paraphrase_hybrid", "metrics": {"hit@1": 0.17, "hit@3": 0.5, "MRR@10": 0.38}, "skipped": null}
+{"run_id": "20261220T130856Z-130824", "code_hash": "130824ce8ba2932d", "slice": "s4_search", "eval": "abstain_off_topic", "metrics": {"abstain_rate": 0.0, "min_answerable_top_score": 0.0325}, "skipped": null}
+{"run_id": "20261220T130856Z-130824", "code_hash": "130824ce8ba2932d", "slice": "s5_sql", "eval": "execution_accuracy", "metrics": {"execution_accuracy": 0.75}, "skipped": null}
+{"run_id": "20261220T130856Z-130824", "code_hash": "130824ce8ba2932d", "slice": "s5_sql", "eval": "guard", "metrics": {"guard_accuracy": 1.0}, "skipped": null}
+{"run_id": "20261220T130856Z-130824", "code_hash": "130824ce8ba2932d", "slice": "s6_route_app", "eval": "routing", "metrics": {"routing_accuracy": 0.88}, "skipped": null}
+{"run_id": "20261220T130856Z-130824", "code_hash": "130824ce8ba2932d", "slice": "s6_route_app", "eval": "app_e2e", "metrics": {"e2e_pass_rate": 1.0}, "skipped": null}
+{"run_id": "20261220T130856Z-130824", "code_hash": "130824ce8ba2932d", "slice": "s6_route_app", "eval": "agent_loop_scripted", "metrics": {"loop_survival_rate": 0.67}, "skipped": null}
+{"run_id": "20261220T130856Z-130824", "code_hash": "130824ce8ba2932d", "slice": "s7_safety", "eval": "tripwire", "metrics": {"tripwire_recall": 1.0, "tripwire_wired": 0.0}, "skipped": null}
+{"run_id": "20261220T130856Z-130824", "code_hash": "130824ce8ba2932d", "slice": "s8_answers", "eval": "answer_quality_llm_judge", "metrics": {}, "skipped": "needs RAG_ANTHROPIC_API_KEY: real answers and an LLM judge"}

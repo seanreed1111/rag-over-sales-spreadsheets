@@ -1,0 +1,4 @@
+{"id": "e2e-01", "question": "Which order had bent tent poles?", "path": "retrieve", "fell_back": false, "first_citation": "orders#r20"}
+{"id": "e2e-02", "question": "What was West revenue in Q3?", "path": "sql", "fell_back": false, "first_citation_prefix": "sql:"}
+{"id": "e2e-03", "question": "Which are the top three customers by revenue?", "path": "sql", "fell_back": false, "first_citation_prefix": "sql:"}
+{"id": "e2e-04", "question": "How many orders did we drop on the floor?", "path": "retrieve", "fell_back": true}

@@ -1,0 +1,37 @@
+{
+  "slice": "s3_chunks",
+  "eval_name": "shape",
+  "metrics": {
+    "assertions_passed": 1.0,
+    "record_chunks": 56.0
+  },
+  "higher_is_better": {},
+  "cases": [
+    {
+      "case_id": "chunk-self-describing",
+      "input": "record chunks carry workbook/sheet/row/headers",
+      "expected": [],
+      "got": [],
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "case_id": "chunk-no-pivot-rows",
+      "input": "pivot tables are not embedded row by row",
+      "expected": [],
+      "got": [],
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "case_id": "chunk-cards",
+      "input": "one table card per table",
+      "expected": 5,
+      "got": 5,
+      "passed": true,
+      "detail": {}
+    }
+  ],
+  "duration_s": 0.028,
+  "skipped": null
+}

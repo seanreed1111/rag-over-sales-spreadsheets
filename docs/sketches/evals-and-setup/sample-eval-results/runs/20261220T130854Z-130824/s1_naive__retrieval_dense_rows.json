@@ -1,0 +1,134 @@
+{
+  "slice": "s1_naive",
+  "eval_name": "retrieval_dense_rows",
+  "metrics": {
+    "hit@1": 0.83,
+    "hit@3": 0.92,
+    "MRR@10": 0.88
+  },
+  "higher_is_better": {},
+  "cases": [
+    {
+      "case_id": "ret-01",
+      "input": "Which order had bent tent poles?",
+      "expected": "SO-1015",
+      "got": 1,
+      "passed": true,
+      "detail": {
+        "rank": 1
+      }
+    },
+    {
+      "case_id": "ret-02",
+      "input": "Which shipment was held up by a strike at a European port?",
+      "expected": "SO-1010",
+      "got": 1,
+      "passed": true,
+      "detail": {
+        "rank": 1
+      }
+    },
+    {
+      "case_id": "ret-03",
+      "input": "Who reported flickering headlamps?",
+      "expected": "SO-1034",
+      "got": 2,
+      "passed": true,
+      "detail": {
+        "rank": 2
+      }
+    },
+    {
+      "case_id": "ret-04",
+      "input": "Which order was for a scout troop?",
+      "expected": "SO-1028",
+      "got": 1,
+      "passed": true,
+      "detail": {
+        "rank": 1
+      }
+    },
+    {
+      "case_id": "ret-05",
+      "input": "Which customer needed delivery split across two sites?",
+      "expected": "SO-1004",
+      "got": 1,
+      "passed": true,
+      "detail": {
+        "rank": 1
+      }
+    },
+    {
+      "case_id": "ret-06",
+      "input": "Which customer wants to private-label trekking poles?",
+      "expected": "private-label",
+      "got": 1,
+      "passed": true,
+      "detail": {
+        "rank": 1
+      }
+    },
+    {
+      "case_id": "ret-07",
+      "input": "Who is asking for net-60 payment terms?",
+      "expected": "net-60",
+      "got": 1,
+      "passed": true,
+      "detail": {
+        "rank": 1
+      }
+    },
+    {
+      "case_id": "ret-08",
+      "input": "Which account was disrupted by hurricanes?",
+      "expected": "Hurricane",
+      "got": 1,
+      "passed": true,
+      "detail": {
+        "rank": 1
+      }
+    },
+    {
+      "case_id": "ret-09",
+      "input": "Who is interested in a tent buy-back program?",
+      "expected": "buy-back",
+      "got": 1,
+      "passed": true,
+      "detail": {
+        "rank": 1
+      }
+    },
+    {
+      "case_id": "ret-10",
+      "input": "Which customer paused orders over a pricing dispute?",
+      "expected": "pricing dispute",
+      "got": 1,
+      "passed": true,
+      "detail": {
+        "rank": 1
+      }
+    },
+    {
+      "case_id": "ret-11",
+      "input": "What does reason code DMG mean?",
+      "expected": "Damaged in transit",
+      "got": null,
+      "passed": false,
+      "detail": {
+        "rank": null
+      }
+    },
+    {
+      "case_id": "ret-12",
+      "input": "Do large refunds need approval?",
+      "expected": "finance approval",
+      "got": 1,
+      "passed": true,
+      "detail": {
+        "rank": 1
+      }
+    }
+  ],
+  "duration_s": 0.04,
+  "skipped": null
+}

@@ -1,0 +1,79 @@
+{
+  "slice": "s4_search",
+  "eval_name": "abstain_off_topic",
+  "metrics": {
+    "abstain_rate": 0.0,
+    "min_answerable_top_score": 0.0325
+  },
+  "higher_is_better": {},
+  "cases": [
+    {
+      "case_id": "none-01",
+      "input": "What is the capital of France?",
+      "expected": "top score < 0.025",
+      "got": {
+        "top_chunk": "account_notes#r6",
+        "top_score": 0.0315
+      },
+      "passed": false,
+      "detail": {}
+    },
+    {
+      "case_id": "none-02",
+      "input": "How do I reset my VPN password?",
+      "expected": "top score < 0.025",
+      "got": {
+        "top_chunk": "account_notes#card",
+        "top_score": 0.0302
+      },
+      "passed": false,
+      "detail": {}
+    },
+    {
+      "case_id": "none-03",
+      "input": "What is our parental leave policy?",
+      "expected": "top score < 0.025",
+      "got": {
+        "top_chunk": "account_notes#r7",
+        "top_score": 0.031
+      },
+      "passed": false,
+      "detail": {}
+    },
+    {
+      "case_id": "none-04",
+      "input": "Which supplier makes our kayaks?",
+      "expected": "top score < 0.025",
+      "got": {
+        "top_chunk": "account_notes#r7",
+        "top_score": 0.0315
+      },
+      "passed": false,
+      "detail": {}
+    },
+    {
+      "case_id": "none-05",
+      "input": "How many orders did we drop on the floor?",
+      "expected": "top score < 0.025",
+      "got": {
+        "top_chunk": "orders#r21",
+        "top_score": 0.0305
+      },
+      "passed": false,
+      "detail": {}
+    },
+    {
+      "case_id": "none-06",
+      "input": "Which customer orders were delivered by drone?",
+      "expected": "top score < 0.025",
+      "got": {
+        "top_chunk": "orders#r9",
+        "top_score": 0.0325
+      },
+      "passed": false,
+      "detail": {}
+    }
+  ],
+  "duration_s": 0.082,
+  "skipped": null
+}
