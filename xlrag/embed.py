@@ -5,8 +5,8 @@ or a model download. It is lexical (character n-grams), not semantic.
 In production, swap in VoyageEmbedder or CohereEmbedder.
 """
 
-from typing import Protocol
 import hashlib
+from typing import Protocol
 
 import numpy as np
 

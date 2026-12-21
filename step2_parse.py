@@ -1,4 +1,4 @@
-from xlrag.parse import parse_workbook, fmt
+from xlrag.parse import fmt, parse_workbook
 
 wb = parse_workbook("data/northwind_fy2026_sales.xlsx")
 print("hidden sheets skipped:", wb.hidden_sheets)

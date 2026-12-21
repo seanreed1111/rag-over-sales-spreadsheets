@@ -1,0 +1,48 @@
+# Python bytecode and caches (from linting the templates)
+__pycache__/
+*.py[cod]
+*$py.class
+.ruff_cache/
+.pytest_cache/
+.hypothesis/
+.ty/
+.tox/
+.nox/
+.venv/
+venv/
+env/
+ENV/
+
+# Python packaging and builds
+build/
+dist/
+*.egg-info/
+*.egg
+.eggs/
+wheels/
+pip-wheel-metadata/
+.installed.cfg
+MANIFEST
+
+# Python test and coverage output
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+*.cover
+junit.xml
+.mutmut-cache/
+mutants/
+
+# Python notebooks
+.ipynb_checkpoints/
+
+# Local env files
+.env
+
+# Beads / Dolt files (added by bd init)
+.dolt/
+*.db
+.beads-credential-key
+.beads/proxieddb/
+*.gate.lock*

@@ -9,17 +9,17 @@ from typing import Literal, Protocol
 import duckdb
 from pydantic import BaseModel
 
-from .chunks import Chunk, TableCard
+from .chunks import TableCard
 from .search import HybridIndex
 from .sql import UnsafeSQL, guard_sql, run_sql, schema_text, value_hints
 
 AGG = re.compile(r"\b(how (much|many)|total|sum|average|avg|mean|median|count|top \d+|top (three|five|ten)|"
-                 r"most|least|highest|lowest|rank|per (month|quarter|region)|by (month|quarter|region|customer))\b", re.I)
+                 r"most|least|highest|lowest|rank|per (month|quarter|region)|by (month|quarter|region|customer))\b", re.IGNORECASE)
 
 
-MEASURE = re.compile(r"\b(revenue|sales|spend|spent|refunds?|qty|quantity|units)\b", re.I)
+MEASURE = re.compile(r"\b(revenue|sales|spend|spent|refunds?|qty|quantity|units)\b", re.IGNORECASE)
 PERIOD = re.compile(r"\b(q[1-4]|quarter|month|year|fy ?\d{2,4}|ytd|jan\w*|feb\w*|mar\w*|apr\w*|may|jun\w*|"
-                    r"jul\w*|aug\w*|sep\w*|oct\w*|nov\w*|dec\w*)\b", re.I)
+                    r"jul\w*|aug\w*|sep\w*|oct\w*|nov\w*|dec\w*)\b", re.IGNORECASE)
 
 
 class Route(BaseModel):

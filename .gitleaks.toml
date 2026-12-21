@@ -1,0 +1,128 @@
+# gitleaks 8.30.1 configuration. Copy to .gitleaks.toml at the repository root.
+# gitleaks reads it in CI (the ci-checks template's secret-scan job) and on every commit Claude makes with
+# the python-dev-toolkit plugin installed.
+#
+# It keeps all of gitleaks' default rules (keys and tokens for AWS, GitHub, Slack, Google, OpenAI,
+# Anthropic and a few hundred more services, private keys, and generic "api_key = ..." assignments)
+# and adds one allowlist, for fake test secrets.
+title = "gitleaks default rules, with fake test secrets allowed"
+
+[extend]
+useDefault = true
+
+# Fake secrets in tests, fixtures and docs contain FAKEFAKEFAKE, e.g. "sk-ant-api03-FAKEFAKEFAKE...",
+# "ghp_FAKEFAKEFAKE...", "AKIAFAKEFAKEFAKE2345" or "FAKEFAKEFAKE-db-password".
+# A finding is skipped only when the secret value itself contains FAKEFAKEFAKE (regexTarget "secret"):
+# not a whole line, file or path. A real secret on the same line as a fake one is still caught.
+# Keep this allowlist as it is; don't add paths, files or broader patterns to get a commit through.
+[[allowlists]]
+description = "Fake test secrets: the secret value contains FAKEFAKEFAKE"
+regexTarget = "secret"
+regexes = ['''FAKEFAKEFAKE''']
+
+# Extra rules for what gitleaks' default rules let through. Each one is tested in the python-dev-toolkit
+# plugin repo (tests/test_gitleaks_config.py): a realistic value is caught, and the same value with
+# FAKEFAKEFAKE in it passes. Add the project's own token formats as more [[rules]] at the end.
+# Rule format: https://github.com/gitleaks/gitleaks/blob/v8.30.1/README.md#configuration
+
+# Mistral AI keys have no default rule. Older keys are 32 letters and digits with no prefix, so the
+# second rule needs "mistral" or "mstrl" nearby. The first rule catches a key that starts with mstrl,
+# mstral or mistral followed by 20 or more letters and digits.
+[[rules]]
+id = "mistral-api-key"
+description = "Mistral AI API key with a mstrl, mstral or mistral prefix and 20+ characters after it"
+regex = '''(?i)\b((?:mstrl|mstral|mistral)[-_]?[a-z0-9]{20,}(?:[-_][a-z0-9]{8,})*)(?:[\x60'"\s;,]|\\[nr]|$)'''
+entropy = 3.0
+keywords = ["mstrl", "mstral", "mistral"]
+
+[[rules]]
+id = "mistral-api-key-assignment"
+description = "Unprefixed 32-character Mistral AI API key assigned near the word mistral or mstrl"
+regex = '''(?i)(?:mistral|mstrl)[\w.-]{0,40}?['"\]]{0,3}[ \t]{0,5}(?:=|:|:=|=>|,)[ \t]{0,5}[\x60'"]?([a-z0-9]{32})(?:[\x60'"\s;,]|\\[nr]|$)'''
+entropy = 3.5
+keywords = ["mstrl", "mistral"]
+
+# The broad "sk-" pattern git-secrets used. gitleaks' OpenAI and Anthropic rules need their exact
+# shapes, so other sk- keys (DeepSeek, OpenRouter sk-or-v1-, Langfuse sk-lf-, older or proxied OpenAI
+# keys) pass without it.
+[[rules]]
+id = "sk-prefixed-api-key"
+description = "API key starting with sk- (DeepSeek, OpenRouter, Langfuse and other OpenAI-style keys)"
+regex = '''\b(sk-[A-Za-z0-9_-]{20,})(?:[\x60'"\s;,]|\\[nr]|$)'''
+entropy = 3.0
+keywords = ["sk-"]
+
+[[rules]]
+id = "groq-api-key"
+description = "Groq API key"
+regex = '''\b(gsk_[A-Za-z0-9]{40,})(?:[\x60'"\s;,]|\\[nr]|$)'''
+entropy = 3.0
+keywords = ["gsk_"]
+
+[[rules]]
+id = "xai-api-key"
+description = "xAI (Grok) API key"
+regex = '''\b(xai-[A-Za-z0-9]{40,})(?:[\x60'"\s;,]|\\[nr]|$)'''
+entropy = 3.0
+keywords = ["xai-"]
+
+[[rules]]
+id = "replicate-api-token"
+description = "Replicate API token"
+regex = '''\b(r8_[A-Za-z0-9]{30,})(?:[\x60'"\s;,]|\\[nr]|$)'''
+entropy = 3.0
+keywords = ["r8_"]
+
+[[rules]]
+id = "langsmith-api-key"
+description = "LangSmith personal access token or service key"
+regex = '''\b(lsv2_(?:pt|sk)_[a-f0-9]{32}_[a-f0-9]{10})(?:[\x60'"\s;,]|\\[nr]|$)'''
+keywords = ["lsv2_"]
+
+[[rules]]
+id = "tavily-api-key"
+description = "Tavily API key"
+regex = '''\b(tvly-(?:dev-|prod-)?[A-Za-z0-9]{24,})(?:[\x60'"\s;,]|\\[nr]|$)'''
+entropy = 3.0
+keywords = ["tvly-"]
+
+[[rules]]
+id = "pinecone-api-key"
+description = "Pinecone API key"
+regex = '''\b(pcsk_[A-Za-z0-9_]{40,})(?:[\x60'"\s;,]|\\[nr]|$)'''
+entropy = 3.0
+keywords = ["pcsk_"]
+
+[[rules]]
+id = "fireworks-api-key"
+description = "Fireworks AI API key"
+regex = '''\b(fw_[A-Za-z0-9]{20,})(?:[\x60'"\s;,]|\\[nr]|$)'''
+entropy = 3.0
+keywords = ["fw_"]
+
+# Passwords inside connection URLs (postgres://user:password@host). No default rule covers them.
+[[rules]]
+id = "connection-url-password"
+description = "Password in a database or broker connection URL"
+regex = '''(?i)\b(?:postgres(?:ql)?|mysql|mariadb|mongodb(?:\+srv)?|rediss?|amqps?|mssql|sqlserver|oracle|clickhouse)(?:\+[a-z0-9]+)?://[^:/\s@'"]{1,100}:([^@/\s'"]{6,200})@'''
+keywords = ["://"]
+[[rules.allowlists]]
+regexTarget = "secret"
+regexes = ['''^(?i:password|passwd|pass(?:word)?\d*|changeme|example|placeholder|secret|redacted|\*+|x+)$''', '''^\$\{?[A-Za-z_][A-Za-z0-9_]*\}?$''', '''^\{\{.*\}\}$''', '''^<[^>]+>$''', '''^\{[^{}]*\}$''']
+
+[[rules]]
+id = "azure-storage-account-key"
+description = "Azure Storage account key in a connection string"
+regex = '''(?i)AccountKey=([A-Za-z0-9+/]{86}==)'''
+keywords = ["accountkey="]
+
+# Low-entropy passwords. gitleaks' generic rule skips values under its entropy bar (3.5) and values
+# that contain common words, so "Summer2024!" or "letmein-admin" assigned to a password pass it.
+[[rules]]
+id = "password-assignment"
+description = "Password assigned as a quoted literal, whatever its entropy"
+regex = '''(?i)\b[\w.-]{0,30}?(?:password|passwd|passphrase|pwd)[\w.-]{0,20}?['"\]]{0,3}[ \t]{0,5}(?:=|:|:=|=>)[ \t]{0,5}['"]([^'"\s]{8,128})['"]'''
+keywords = ["password", "passwd", "passphrase", "pwd"]
+[[rules.allowlists]]
+regexTarget = "secret"
+regexes = ['''^(?i:(?:my|your|the|new|old|db|user|admin|test)?[-_]?(?:password|passwd|passphrase)s?|changeme|placeholder|redacted|example|\*+|x+|\.+)$''', '''^\$\{?[A-Za-z_][A-Za-z0-9_]*\}?$''', '''^\{\{.*\}\}$''', '''^<[^>]+>$''', '''^\{[^{}]*\}$''', '''^%\(?[A-Za-z_]+\)?s?$''']
