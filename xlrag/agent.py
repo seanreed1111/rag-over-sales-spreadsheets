@@ -3,6 +3,8 @@ anthropic 2.22.0. The tool implementations are the same functions run elsewhere 
 
 import json
 
+import duckdb
+
 from .router import Engine, Route
 from .sql import UnsafeSQL, guard_sql, run_sql, schema_text
 
@@ -56,7 +58,7 @@ async def agent_answer(engine: Engine, client, model: str, question: str, max_tu
                     sql = guard_sql(block.input["sql"], engine._tables)
                     out = {"sql": sql, "rows": run_sql(engine.con, sql).head(50).to_dict("records")}
                 results.append({"type": "tool_result", "tool_use_id": block.id, "content": json.dumps(out, default=str)})
-            except UnsafeSQL as e:
+            except (UnsafeSQL, duckdb.Error) as e:   # refused or failed SQL goes back to the model to fix
                 results.append({"type": "tool_result", "tool_use_id": block.id, "is_error": True, "content": str(e)})
         messages.append({"role": "user", "content": results})
     return "I couldn't finish within the step limit."

@@ -47,7 +47,7 @@ The step scripts (`step1_naive.py` to `step7_safety.py`) build up to this one st
 
 - The model-calling parts are written but have not been run, because no API keys are used: `xlrag/llm.py` (Anthropic), `xlrag/agent.py` (an agentic tool loop), `xlrag/providers.py` (Voyage embeddings, Cohere rerank) and `text_to_sql()` in `xlrag/sql.py`. Their SDKs (`anthropic`, `cohere`) are not in the dependencies yet. The step scripts and tests use hand-written SQL and a fake model instead.
 - There is no server entry point yet: `create_app()` in `xlrag/app.py` is an app factory that `step6_app_test.py` calls in-process.
-- Known bugs, being fixed in a separate pull request: the agent loop doesn't catch DuckDB errors, retrieval's "found nothing" threshold lets unrelated rows through, `build_engine` never runs the prompt-injection check, and value lookup matches "Pacific Northwest" to the North region.
+- The "found nothing" check is lexical: a retrieved row must share a fairly rare word with the question. That suits the offline hash embedder; with a semantic embedder or a reranker, threshold the reranker score instead, tuned on a larger set of questions.
 
 ## Setup and usage
 

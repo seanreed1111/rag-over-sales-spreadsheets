@@ -193,18 +193,21 @@ def s4_hybrid(gold: str = "retrieval.jsonl") -> SliceReport:
 
 
 def s4_abstain() -> SliceReport:
-    """Off-topic questions should fall under Engine.min_fused_score (0.025, xlrag/router.py::65)."""
+    """Off-topic questions should find nothing: no top-k hit shares a selective query word
+    (HybridIndex.has_lexical_support, which replaced the old min_fused_score cutoff)."""
     _, index = _index()
-    threshold, k = 0.025, Settings().top_k   # same k as Engine: RRF scores depend on k (search.py::50)
+    k = Settings().top_k   # same k as Engine
     cases = []
     for g in golden("no_answer.jsonl"):
-        c, s = index.search(g["question"], k=k)[0]
-        cases.append(CaseResult(case_id=g["id"], input=g["question"], expected=f"top score < {threshold}",
-                                got={"top_chunk": c.id, "top_score": round(s, 4)}, passed=s < threshold))
-    answerable = [index.search(g["question"], k=k)[0][1] for g in golden("retrieval.jsonl")]
+        hits = index.search(g["question"], k=k)
+        found = index.has_lexical_support(g["question"], [c for c, _ in hits])
+        cases.append(CaseResult(case_id=g["id"], input=g["question"], expected="found nothing",
+                                got={"top_chunk": hits[0][0].id, "found": found}, passed=not found))
+    answerable = [index.has_lexical_support(g["question"], [c for c, _ in index.search(g["question"], k=k)])
+                  for g in golden("retrieval.jsonl")]
     return SliceReport(slice="", eval_name="", cases=cases,
                        metrics={"abstain_rate": round(sum(c.passed for c in cases) / len(cases), 2),
-                                "min_answerable_top_score": round(min(answerable), 4)})
+                                "answerable_found_rate": round(sum(answerable) / len(answerable), 2)})
 
 
 # ---------------------------------------------------------------- S5 SQL
